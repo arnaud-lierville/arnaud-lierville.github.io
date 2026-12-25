@@ -467,7 +467,7 @@ var sumPointText = new PointText();
 var sum = new Number(0);
 var moneyToMove = [];
 var hitResult;
-var monneySizeList = [.16, .34, .35, .245, .24, .24, .2, .13, .13, .13, .13, .13, .13, .12, .1];
+var monneySizeList = [.3327, .34, .35, .3629, .3794, .3973, .4171, .13, .13, .13, .13, .13, .13, .12, .1];
 var valueList = [500, 200, 100, 50, 20, 10, 5, 2, 1, 0.50, 0.20, 0.10, 0.05, 0.02, 0.01];
 var decomposition = {};
 var legendTopLeft = {x:7.5 , y:2};
@@ -537,13 +537,13 @@ catPic.scale(0.1);
 catPic.bringToFront();
 
 /* notes */
-var fiveEuros = new Money(new Point(1.5, 1)*globalScale, 5, 'R', 'note', .2, true);
-var tenEuros = new Money(new Point(1.5, 2.65)*globalScale, 10, 'R', 'note', .24, true);
-var twentyEuros = new Money(new Point(1.5, 4.35)*globalScale, 20, 'R', 'note', .24, true);
-var fiftyEuros = new Money(new Point(1.5, 6.1)*globalScale, 50, 'R', 'note', .245, true);
+var fiveEuros = new Money(new Point(1.5, 1)*globalScale, 5, 'R', 'note', .4171, true);
+var tenEuros = new Money(new Point(1.5, 2.65)*globalScale, 10, 'R', 'note', .3973, true);
+var twentyEuros = new Money(new Point(1.5, 4.35)*globalScale, 20, 'R', 'note', .3794, true);
+var fiftyEuros = new Money(new Point(1.5, 6.1)*globalScale, 50, 'R', 'note', .3629, true);
 var hundredEuros = new Money(new Point(1.5, 7.8)*globalScale, 100, 'R', 'note', .35, true);
 var twoHundredEuros = new Money(new Point(1.5, 9.45)*globalScale, 200, 'R', 'note', .34, true);
-var fiveHundredEuros = new Money(new Point(1.5, 11.1)*globalScale, 500, 'R', 'note', .16, true);
+var fiveHundredEuros = new Money(new Point(1.5, 11.1)*globalScale, 500, 'R', 'note', .3327, true);
 
 /* coins */
 var twoEuros = new Money(new Point(4, 1.3)*globalScale, 2, 'R', 'coin', .13, true);

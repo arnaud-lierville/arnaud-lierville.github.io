@@ -1,0 +1,78 @@
+/* Maths en classe ! : page d'accueil et page des licences */
+@font-face{font-family:"Figtree";src:url("polices/figtree.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("polices/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+:root{--fond:#fff;--encre:#25282b;--gris:#565c61;--trait:#8b9297;--doux:#e4e8ea;--focus:#1668b8;--oreilles:#6ab04d;color-scheme:light}
+:root[data-nuit]{--fond:#1d2022;--encre:#f4f5f5;--gris:#c0c6ca;--trait:#82898e;--doux:#3a3f42;--focus:#8cc8ff;color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.4 "Figtree",Verdana,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{font-family:"Bricolage Grotesque",Verdana,sans-serif;font-weight:800}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+
+.page{max-width:1360px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(16px,3.2vw,40px) 32px}
+.entete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.marque{display:flex;align-items:center;gap:20px;min-width:0;color:inherit;text-decoration:none}
+.chat{flex:none;width:112px;height:auto}
+.chat .oreilles{fill:var(--oreilles);transition:fill .2s}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:1;letter-spacing:-.02em}
+.slogan{margin-top:8px;font-size:clamp(16px,1.6vw,20px);color:var(--gris)}
+
+button,.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 16px;border:2px solid var(--trait);border-radius:12px;background:transparent;color:var(--encre);font:600 1em/1.2 "Figtree",Verdana,sans-serif;text-decoration:none;cursor:pointer}
+button:hover,.bouton:hover{border-color:var(--encre)}
+button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:var(--fond)}
+.groupe{display:flex;flex-wrap:wrap;gap:8px}
+.commandes{gap:12px}
+
+.filtres{display:flex;flex-wrap:wrap;align-items:end;gap:18px 32px;margin:32px 0 24px}
+.filtres .titre{display:block;margin-bottom:6px;font-weight:600}
+.recherche{flex:1 1 250px;max-width:360px}
+.recherche input{width:100%;height:48px;padding:0 16px;border:2px solid var(--trait);border-radius:12px;background:var(--fond);color:var(--encre);font:inherit}
+.recherche input::placeholder{color:var(--gris);opacity:1}
+
+.mosaique{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,46%),1fr));gap:24px 18px}
+.theme{display:contents;--couleur:var(--fort)}
+:root[data-nuit] .theme{--couleur:var(--clair)}
+.theme-titre{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:180px;padding:18px;border:4px solid var(--couleur);border-radius:16px;color:var(--couleur);font-weight:600}
+.theme-titre h2{font-size:27px;line-height:1.08;letter-spacing:-.01em}
+
+.outil{display:flex;flex-direction:column;min-width:0;border-radius:16px;text-decoration:none}
+.vignette{position:relative;overflow:hidden;display:flex;align-items:center;aspect-ratio:16/9.4;border:4px solid var(--couleur);border-radius:16px;background:#fff}
+.vignette img{display:block;width:100%;height:auto;transition:transform .18s ease-out}
+.outil:hover img{transform:scale(1.05)}
+.outil:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nouveau{position:absolute;top:0;right:0;padding:3px 10px 4px 12px;border:solid var(--fort);border-width:0 0 3px 3px;border-radius:0 0 0 12px;background:#fff;color:var(--fort);font-size:14px;font-weight:700}
+.outil h3{margin-top:10px;font-size:18.5px;font-weight:700;line-height:1.2}
+.outil .texte{margin-top:4px;font-size:15.5px;line-height:1.35;color:var(--gris)}
+.outil .cycles{margin-top:6px;font-size:14.5px;font-weight:600;color:var(--gris)}
+
+/* Affichage « Au tableau » : grandes images, noms seuls */
+:root[data-tableau] .mosaique{grid-template-columns:repeat(auto-fill,minmax(min(270px,46%),1fr))}
+:root[data-tableau] .outil h3{font-size:25px}
+:root[data-tableau] .outil p{display:none}
+
+.vide{padding:48px 0;text-align:center}
+.vide p{margin-bottom:16px;font-size:22px;font-weight:700}
+.pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:48px;padding-top:20px;border-top:2px solid var(--doux);color:var(--gris)}
+.pied div{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+/* Page des licences */
+.licences{max-width:880px;margin-top:40px}
+.licences h2{margin:40px 0 12px;font-size:27px;line-height:1.1}
+.licences p{margin-bottom:12px;max-width:68ch}
+.licences dl{margin:0;border-top:2px solid var(--doux)}
+.licences dl>div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-bottom:2px solid var(--doux)}
+.licences dt{font-weight:700}
+.licences dd{margin:0;overflow-wrap:anywhere}
+
+@media (max-width:600px){
+  .theme-titre{grid-column:1/-1;min-height:0}
+  .chat{width:88px}
+  .licences dl>div{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.outil:hover img{transform:none}}
+@media print{.filtres,.commandes{display:none}}

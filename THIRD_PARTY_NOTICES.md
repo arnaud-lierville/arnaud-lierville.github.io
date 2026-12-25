@@ -1,36 +1,28 @@
 # Third-party notices / Avis sur les composants tiers
 
-This repository includes (or references at runtime) third‑party software and assets.
-Their respective licenses apply.
+The code of this repository is under GNU GPL v3.0 (see `LICENSE`). The components below keep their own licenses.
 
-## Web libraries (CDN) used by pages in this repo
+| Component | Used by | License |
+| --- | --- | --- |
+| Paper.js 0.12.2, 0.12.11 | canvas tools in the root folder (`js/paper-full.js` and CDN) | MIT |
+| math.js (includes Complex.js, Fraction.js) | `rodmaker2.html` (`js/math.js`) | Apache-2.0 |
+| MathJax 3 | `rodmaker2.html` | Apache-2.0 |
+| Bootstrap 5 | `chiffroscope.html`, `gridwindow.html`, `rodmaker2.html`, `ggb-cli/`, `FigBank/`, `RestFigBank/` | MIT |
+| Font Awesome Free (kit) | `chiffroscope.html`, `gridwindow.html`, `rodmaker2.html` | icons CC BY 4.0, code MIT |
+| Vue, Bootstrap Icons | `FigBank/`, `RestFigBank/` | MIT |
+| PDF.js | `FigBank/`, `RestFigBank/` | Apache-2.0 |
+| anime.js 3.2.1 | `spiralea/` | MIT |
+| Tailwind CSS, html2pdf.js 0.10.1 | `mult-auto/` | MIT |
+| interact.js | `hand-mod/` | MIT |
+| Ace | `ggb-cli/` | BSD-3-Clause |
+| GeoGebra Apps API | `ggb-cli/` | GeoGebra license, non-commercial use: https://www.geogebra.org/license |
+| DocSearch CSS | `ggb-cli/` | MIT |
+| CodeMirror 5, KaTeX | `grist-latex-widget/` | MIT |
+| qrcodejs | `qr-code/` | MIT |
+| Figtree, Bricolage Grotesque | home page (`accueil/polices/`) | SIL OFL 1.1, texts in the same folder |
 
-- **Bootstrap 4** (CSS/JS via CDN): used by `index.html`, `licence.html` (and likely other pages).
-  - License: MIT (see Bootstrap license page).
-- **jQuery (slim)** (JS via CDN): used by `index.html`, `licence.html`.
-  - License: MIT (see jQuery project).
-- **Popper.js** (JS via CDN): used by `index.html`, `licence.html`.
-  - License: MIT (see Popper project).
+## Images and documents
 
-- **Bootstrap 5** (CSS/JS bundle via CDN): used by `rodmaker2.html`.
-  - License: MIT (see Bootstrap license).
-- **Font Awesome Kit** (JS via `kit.fontawesome.com`): used by `rodmaker2.html`.
-  - License/terms: see Font Awesome licensing/kit terms.
-- **MathJax v3** (JS via CDN): used by `rodmaker2.html`.
-  - License: see MathJax project license.
-- **Paper.js** (JS via CDN): used by `rodmaker2.html`.
-  - License: see Paper.js license.
-- **qrcodejs** (JS via CDN): used by `qr-code/index.html`.
-  - License: see qrcodejs project license.
-
-## Bundled app assets (FigBank / RestFigBank)
-
-The sub-apps `FigBank/` and `RestFigBank/` include bundled assets that mention:
-
-- **Bootstrap v5.3.x** (bundled in generated assets)
-- **Bootstrap Icons** (font files `.woff/.woff2` bundled)
-- **Vue** (runtime code bundled; e.g. `@vue/shared` appears in generated assets)
-- Possibly **PDF.js** (a `pdf.worker-*.mjs` is present in `RestFigBank/assets/`)
-
-Please consult the upstream projects for license texts and requirements, and ensure any
-required notices remain present in the generated bundles.
+- Euro banknotes in `img/money/`: marked "specimen"; reproduction rules of the European Central Bank apply.
+- PDF files in `FigBank/pdfs/`: they belong to their authors, named with each item of the site.
+- Numicon is a trademark of Oxford University Press. The `numicons.html` tool is independent.
