@@ -37,6 +37,7 @@ const OUTILS = [
   { theme: "operations", nom: "Auto Mult", texte: "S’entraîner aux tables de 2 à 13, sur trois niveaux", niveaux: [2, 3, 4], lien: SITE + "mult-auto/", image: "auto-mult.webp" },
   { theme: "operations", nom: "Décomposition en facteurs premiers", texte: "Voir un nombre se partager en facteurs premiers", niveaux: ["lycée"], lien: SITE + "prime-factor-decomposition/", image: "facteurs.webp", nouveau: true },
   { theme: "operations", nom: "Fenêtre sur grille", texte: "Retrouver les deux entiers dont les multiples colorent la grille", niveaux: [4, "lycée"], lien: SITE + "gridwindow.html", image: "fenetre-grille.webp", nouveau: true },
+  { theme: "operations", nom: "Atelier des motifs", texte: "Colorier une figure qui grandit et trouver sa formule pour l’étape 100", niveaux: [4, "lycée"], lien: "https://color-pattern.vercel.app/", image: "motifs.webp", nouveau: true },
 
   // Fractions et décimaux
   { theme: "fractions", nom: "De la part à la barre", texte: "Deviner la fraction coloriée d’une barre", niveaux: [2, 3], lien: GEOGEBRA + "d2qkmhgc", image: "part-barre.webp" },
