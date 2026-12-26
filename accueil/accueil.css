@@ -37,11 +37,11 @@ button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);co
 .mosaique{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,46%),1fr));gap:24px 18px}
 .theme{display:contents;--couleur:var(--fort)}
 :root[data-nuit] .theme{--couleur:var(--clair)}
-.theme-titre{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:180px;padding:18px;border:4px solid var(--couleur);border-radius:16px;color:var(--couleur);font-weight:600}
+.theme-titre{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:180px;padding:18px;border:3px solid var(--couleur);border-radius:16px;color:var(--couleur);font-weight:600}
 .theme-titre h2{font-size:27px;line-height:1.08;letter-spacing:-.01em}
 
 .outil{display:flex;flex-direction:column;min-width:0;border-radius:16px;text-decoration:none}
-.vignette{position:relative;overflow:hidden;display:flex;align-items:center;aspect-ratio:16/9.4;border:4px solid var(--couleur);border-radius:16px;background:#fff}
+.vignette{position:relative;overflow:hidden;display:flex;align-items:center;aspect-ratio:16/9.4;border:3px solid var(--couleur);border-radius:16px;background:#fff}
 .vignette img{display:block;width:100%;height:auto;transition:transform .18s ease-out}
 .outil:hover img{transform:scale(1.05)}
 .outil:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -50,10 +50,8 @@ button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);co
 .outil .texte{margin-top:4px;font-size:15.5px;line-height:1.35;color:var(--gris)}
 .outil .cycles{margin-top:6px;font-size:14.5px;font-weight:600;color:var(--gris)}
 
-/* Affichage « Au tableau » : grandes images, noms seuls */
-:root[data-tableau] .mosaique{grid-template-columns:repeat(auto-fill,minmax(min(270px,46%),1fr))}
-:root[data-tableau] .outil h3{font-size:25px}
-:root[data-tableau] .outil p{display:none}
+/* Filtre « Nouveautés » : outils à la suite, sans titres de thème ni pastille */
+.mosaique.nouveautes .theme-titre,.mosaique.nouveautes .nouveau{display:none}
 
 .vide{padding:48px 0;text-align:center}
 .vide p{margin-bottom:16px;font-size:22px;font-weight:700}

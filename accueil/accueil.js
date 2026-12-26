@@ -12,13 +12,12 @@
     return el;
   };
 
-  // Mode sombre et affichage « Au tableau », retenus sur l'appareil
+  // Mode sombre, retenu sur l'appareil
   function interrupteur(bouton, attribut, cle, noms) {
     if (!bouton) return;
     const appliquer = (actif) => {
       racine.toggleAttribute(attribut, actif);
-      if (noms) bouton.textContent = actif ? noms[1] : noms[0];
-      else bouton.setAttribute("aria-pressed", String(actif));
+      bouton.textContent = actif ? noms[1] : noms[0];
     };
     appliquer(lire(cle) === "oui");
     bouton.addEventListener("click", () => {
@@ -28,7 +27,6 @@
     });
   }
   interrupteur($("nuit"), "data-nuit", "mec-nuit", ["Mode sombre", "Mode clair"]);
-  interrupteur($("tableau"), "data-tableau", "mec-tableau");
 
   const mosaique = $("mosaique");
   if (!mosaique) return;
@@ -97,6 +95,7 @@
       $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.valeur === choix[cle])));
     });
     $("nouveautes").setAttribute("aria-pressed", String(choix.nouveautes));
+    mosaique.classList.toggle("nouveautes", choix.nouveautes);
   }
 
   function boutons(id, cle, liste) {
