@@ -33,7 +33,7 @@
   const mosaique = $("mosaique");
   if (!mosaique) return;
 
-  const choix = { theme: "", niveau: "", mots: [] };
+  const choix = { theme: "", niveau: "", mots: [], nouveautes: false };
   const simplifier = (t) => t.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const nommerNiveaux = (niveaux) => {
     const cycles = niveaux.filter((n) => typeof n === "number");
@@ -69,7 +69,7 @@
       if (o.nouveau) cadre.append(element("span", "nouveau", "Nouveau"));
       carte.append(cadre, element("h3", "", o.nom), element("p", "texte", o.texte), element("p", "cycles", nommerNiveaux(o.niveaux)));
       section.append(carte);
-      return { carte, niveaux: o.niveaux.map(String), cherche: simplifier([o.nom, o.texte, theme.nom].join(" ")) };
+      return { carte, nouveau: Boolean(o.nouveau), niveaux: o.niveaux.map(String), cherche: simplifier([o.nom, o.texte, theme.nom].join(" ")) };
     });
     mosaique.append(section);
     return { theme, section, compte, cartes };
@@ -79,8 +79,8 @@
     let total = 0;
     themes.forEach(({ theme, section, compte, cartes }) => {
       let n = 0;
-      cartes.forEach(({ carte, niveaux, cherche }) => {
-        const garde = (!choix.theme || choix.theme === theme.id) && (!choix.niveau || niveaux.includes(choix.niveau)) && choix.mots.every((m) => cherche.includes(m));
+      cartes.forEach(({ carte, nouveau, niveaux, cherche }) => {
+        const garde = (!choix.nouveautes || nouveau) && (!choix.theme || choix.theme === theme.id) && (!choix.niveau || niveaux.includes(choix.niveau)) && choix.mots.every((m) => cherche.includes(m));
         carte.hidden = !garde;
         if (garde) n += 1;
       });
@@ -96,6 +96,7 @@
     [["themes", "theme"], ["niveaux", "niveau"]].forEach(([id, cle]) => {
       $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.valeur === choix[cle])));
     });
+    $("nouveautes").setAttribute("aria-pressed", String(choix.nouveautes));
   }
 
   function boutons(id, cle, liste) {
@@ -112,13 +113,21 @@
   const recherche = $("recherche");
   const lireMots = () => { choix.mots = simplifier(recherche.value).split(/\s+/).filter(Boolean); };
   recherche.addEventListener("input", () => { lireMots(); actualiser(); });
+  // Bouton « Nouveautés », lié à l'adresse #nouveautes pour pouvoir partager le lien
+  const lireAdresse = () => { choix.nouveautes = location.hash === "#nouveautes"; };
+  const ecrireAdresse = () => { history.replaceState(null, "", choix.nouveautes ? "#nouveautes" : location.pathname + location.search); };
+  $("nouveautes").addEventListener("click", () => { choix.nouveautes = !choix.nouveautes; ecrireAdresse(); actualiser(); });
+  window.addEventListener("hashchange", () => { lireAdresse(); actualiser(); });
   $("tout").addEventListener("click", () => {
     choix.theme = choix.niveau = "";
+    choix.nouveautes = false;
+    ecrireAdresse();
     choix.mots = [];
     recherche.value = "";
     actualiser();
     recherche.focus();
   });
   lireMots();
+  lireAdresse();
   actualiser();
 })();
